@@ -4,6 +4,8 @@ scikit-learn
 matplotlib
 seaborn
 xgboost
+joblib
 jupyter
 nbformat
 ipykernel
+pytest

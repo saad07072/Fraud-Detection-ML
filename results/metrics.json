@@ -47,6 +47,7 @@
     }
   },
   "selected_model": "Logistic Regression",
+  "model_artifact": "models/fraud_model.joblib",
   "threshold_analysis": [
     {
       "threshold": 0.1,

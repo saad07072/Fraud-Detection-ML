@@ -8,12 +8,15 @@ This project predicts **fraudulent financial transactions** using machine learni
 
 ```text
 Fraud-Detection-ML/
-├── build_notebook_backup.py          # Trains models, exports results/, and builds the notebook
+├── fraud_pipeline.py                 # Shared feature engineering, model builders, evaluation, and joblib persistence
+├── build_notebook_backup.py          # Trains models, saves models/fraud_model.joblib, exports results/, builds notebook
 ├── data/
 │   ├── README.md                     # Instructions for placing data/Fraud.csv
 │   └── sample.csv                    # 5-row smoke-test dataset
 ├── notebooks/
 │   └── fraud_detection_analysis.ipynb # Interactive end-to-end analysis notebook
+├── tests/
+│   └── test_pipeline.py              # Pytest smoke tests for feature engineering and model round-trip
 ├── results/                          # Metrics, reports, and evaluation charts
 ├── requirements.txt
 ├── LICENSE
@@ -40,7 +43,7 @@ Fraud-Detection-ML/
    - Logistic Regression (`class_weight='balanced'`, standardized)
    - Random Forest (`class_weight='balanced'`)
    - XGBoost (`scale_pos_weight`)
-5. **Evaluation** – Precision, Recall, F1, ROC-AUC, PR-AUC, Confusion Matrix, threshold tuning, and temporal (`step`) validation.
+5. **Evaluation & Persistence** – Precision, Recall, F1, ROC-AUC, PR-AUC, Confusion Matrix, threshold tuning, temporal (`step`) validation, and saving the best pipeline to `models/fraud_model.joblib`.
 
 ---
 
@@ -56,9 +59,9 @@ Fraud-Detection-ML/
 
 ## Tech Stack
 
-- **Python** – `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`
+- **Python** – `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `joblib`
 - **Gradient Boosting** – `xgboost`
-- **Notebooks** – `jupyter`, `nbformat`, `ipykernel`
+- **Notebooks & Testing** – `jupyter`, `nbformat`, `ipykernel`, `pytest`
 
 ---
 
@@ -77,12 +80,17 @@ Fraud-Detection-ML/
 
 3. *(Optional)* Place the full dataset at `data/Fraud.csv` (otherwise `data/sample.csv` is used as a smoke test).
 
-4. Run the pipeline and regenerate the notebook + `results/`:
+4. Run the pipeline, save `models/fraud_model.joblib`, and regenerate the notebook + `results/`:
    ```bash
    python build_notebook_backup.py
    ```
 
-5. Open the Jupyter Notebook:
+5. Run the smoke tests:
+   ```bash
+   python -m pytest -v
+   ```
+
+6. Open the Jupyter Notebook:
    ```bash
    python -m jupyter notebook notebooks/fraud_detection_analysis.ipynb
    ```
@@ -92,7 +100,7 @@ Fraud-Detection-ML/
 ## Future Improvements
 
 - Try sequence/deep learning models (e.g., LSTM) across customer transaction histories.
-- Persist the trained pipeline (`joblib`) and expose a scoring API (FastAPI / Flask).
+- Expose the saved `models/fraud_model.joblib` pipeline behind a FastAPI/Flask scoring API.
 - Evaluate strict out-of-time splits without post-transaction balance leakage.
 
 ---

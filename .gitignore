@@ -1,4 +1,6 @@
 data/*.csv
+models/*.joblib
+models/*.pkl
 *.parquet
 .ipynb_checkpoints/
 **/__pycache__/
@@ -8,3 +10,4 @@ data/*.csv
 venv/
 .env
 .DS_Store
+.pytest_cache/
