@@ -49,11 +49,13 @@ Fraud-Detection-ML/
 
 ## Benchmark Summary
 
-- **Full 6.36M-row dataset run (recorded in git history):**
-  - **Random Forest:** ROC-AUC `0.9982` (`2,455` TP, `9` FN, `0` FP on 1,908,786 test rows)
-  - **Logistic Regression (unscaled baseline):** ROC-AUC `0.9852`, Recall `0.92`, Precision `0.03`
+Results on the full **6,362,620-transaction** PaySim dataset (`8,213` fraud / `6,354,407` legitimate, `0.1291%` fraud rate) are saved in [results/metrics.json](results/metrics.json) and [results/model_comparison.csv](results/model_comparison.csv):
+
+- **XGBoost (Selected by PR-AUC):** PR-AUC `0.9984`, ROC-AUC `0.9998`, Precision `0.9789`, Recall `0.9963`, F1 `0.9875` (`2,455` TP, `53` FP, `9` FN on `1,908,786` test rows)
+- **Random Forest:** PR-AUC `0.9967`, ROC-AUC `0.9984`, Precision `0.9996`, Recall `0.9963`, F1 `0.9980` (`2,455` TP, `1` FP, `9` FN)
+- **Logistic Regression:** ROC-AUC `0.9908`, PR-AUC `0.5475`, Recall `0.9586`, Precision `0.0216`
+- **Temporal (`step`) Validation (Random Forest):** `3,186,492` train / `3,176,128` test rows, PR-AUC `1.0000`, F1 `0.9995` (`5,503` TP, `1` FP, `5` FN)
 - **Key Fraud Signals:** `errorBalanceOrg`, `newbalanceOrig`, `oldbalanceOrg`, `amount`, and transaction types `TRANSFER` & `CASH_OUT`.
-- **Current `results/` directory:** Reflects the 5-row `data/sample.csv` smoke test until `data/Fraud.csv` is added locally and re-run.
 
 ---
 

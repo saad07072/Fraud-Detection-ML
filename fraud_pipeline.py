@@ -60,7 +60,7 @@ def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
     return ColumnTransformer(
         transformers=[
             ('num', Pipeline([('imputer', SimpleImputer(strategy='median'))]), num_cols),
-            ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols),
+            ('cat', OneHotEncoder(handle_unknown='ignore', sparse_output=False), cat_cols),
         ],
         remainder='drop',
     )
@@ -76,12 +76,12 @@ def build_models(X: pd.DataFrame, y_train: pd.Series) -> dict[str, Pipeline]:
     return {
         'Logistic Regression': Pipeline([
             ('preprocessor', preprocessor),
-            ('scaler', StandardScaler(with_mean=False)),
-            ('model', LogisticRegression(max_iter=5000, class_weight='balanced', random_state=42, solver='liblinear')),
+            ('scaler', StandardScaler()),
+            ('model', LogisticRegression(max_iter=1000, class_weight='balanced', random_state=42)),
         ]),
         'Random Forest': Pipeline([
             ('preprocessor', preprocessor),
-            ('model', RandomForestClassifier(n_estimators=200, class_weight='balanced', random_state=42, n_jobs=-1)),
+            ('model', RandomForestClassifier(n_estimators=100, class_weight='balanced', random_state=42, n_jobs=-1)),
         ]),
         'XGBoost': Pipeline([
             ('preprocessor', preprocessor),
@@ -111,6 +111,7 @@ def evaluate_models(
     """Fit all candidate models, rank by PR-AUC/F1/ROC-AUC, and return comparison results."""
     rows = []
     for name, pipe in models.items():
+        print(f'Training {name}...', flush=True)
         pipe.fit(X_train, y_train)
         prob = pipe.predict_proba(X_test)[:, 1]
         pred = pipe.predict(X_test)

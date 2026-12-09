@@ -216,7 +216,7 @@ def build_notebook() -> nbf.NotebookNode:
             "    X_t_train, y_t_train = df_sorted.loc[train_mask, X.columns], df_sorted.loc[train_mask, 'isFraud'].astype(int)\n"
             "    X_t_test, y_t_test = df_sorted.loc[~train_mask, X.columns], df_sorted.loc[~train_mask, 'isFraud'].astype(int)\n"
             "    if y_t_train.nunique() > 1 and y_t_test.nunique() > 1:\n"
-            "        t_model = Pipeline([('preprocessor', build_preprocessor(X)), ('model', RandomForestClassifier(n_estimators=200, class_weight='balanced', random_state=42, n_jobs=-1))])\n"
+            "        t_model = Pipeline([('preprocessor', build_preprocessor(X)), ('model', RandomForestClassifier(n_estimators=100, class_weight='balanced', random_state=42, n_jobs=-1))])\n"
             "        t_model.fit(X_t_train, y_t_train)\n"
             "        t_prob = t_model.predict_proba(X_t_test)[:, 1]\n"
             "        print('Time-based ROC-AUC:', roc_auc_score(y_t_test, t_prob), 'PR-AUC:', average_precision_score(y_t_test, t_prob))\n"
@@ -463,7 +463,7 @@ def main() -> None:
         ):
             time_model = Pipeline([
                 ('preprocessor', build_preprocessor(X)),
-                ('model', RandomForestClassifier(n_estimators=200, class_weight='balanced', random_state=42, n_jobs=-1)),
+                ('model', RandomForestClassifier(n_estimators=100, class_weight='balanced', random_state=42, n_jobs=-1)),
             ])
             time_model.fit(X_time_train, y_time_train)
             prob_t = time_model.predict_proba(X_time_test)[:, 1]
