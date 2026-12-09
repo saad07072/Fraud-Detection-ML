@@ -1,102 +1,102 @@
-# 📌 Fraud Detection using Machine Learning  
+# Fraud Detection using Machine Learning
 
-This project focuses on **predicting fraudulent financial transactions** using machine learning.  
-The dataset contains **6.3 million+ transactions** with details such as transaction type, amount, balances, and fraud labels.  
-
----
-
-## 📊 Dataset  
-
-- Transactions: ~6.3 million  
-- Features: 10 columns (step, type, amount, balances, etc.)  
-- Target: `isFraud` (1 = fraud, 0 = genuine)  
-- Source: Provided in the case study (Accredian)  
-- ⚠️ Dataset is not included here due to size/confidentiality.  
+This project predicts **fraudulent financial transactions** using machine learning on transaction-level data (designed for the ~6.36M-row Accredian / PaySim financial transactions dataset).
 
 ---
 
-## 🎯 Objective  
+## Project Structure
 
-- Build a model to **detect fraud proactively**.  
-- Identify **key factors** that signal fraudulent behavior.  
-- Suggest **business strategies** to reduce fraud.  
-
----
-
-## ⚙️ Approach  
-
-1. **Data Cleaning** – removed irrelevant ID columns (`nameOrig`, `nameDest`), checked for missing values (none).  
-2. **Feature Engineering** – created `errorBalanceOrg` & `errorBalanceDest` to capture suspicious balance mismatches.  
-3. **Encoding** – converted categorical variable `type` into one-hot encoded features.  
-4. **Model Training** –  
-   - Logistic Regression (baseline)  
-   - Random Forest (main model, with `class_weight=balanced`)  
-   - XGBoost (optimized model for imbalanced data)  
-5. **Evaluation** – Precision, Recall, F1, ROC-AUC.  
-6. **Interpretation** – Used feature importance to extract business insights.  
+```text
+Fraud-Detection-ML/
+├── build_notebook_backup.py          # Trains models, exports results/, and builds the notebook
+├── data/
+│   ├── README.md                     # Instructions for placing data/Fraud.csv
+│   └── sample.csv                    # 5-row smoke-test dataset
+├── notebooks/
+│   └── fraud_detection_analysis.ipynb # Interactive end-to-end analysis notebook
+├── results/                          # Metrics, reports, and evaluation charts
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
 
 ---
 
-## 🏆 Results  
+## Dataset
 
-- **Random Forest** achieved ROC-AUC > **0.90**.  
-- Fraud is most associated with:  
-  - Large `amount`  
-  - Transaction type: **TRANSFER** & **CASH_OUT**  
-  - Balance mismatches: `errorBalanceOrg`, `errorBalanceDest`  
-- PAYMENT and DEBIT transactions are rarely fraudulent.  
+- **Full dataset (not committed):** ~6.36 million transactions (`6,354,407` legitimate, `8,213` fraud; ~0.129% fraud rate) placed locally at `data/Fraud.csv` (see [data/README.md](data/README.md)).
+- **Features:** `step`, `type`, `amount`, `oldbalanceOrg`, `newbalanceOrig`, `oldbalanceDest`, `newbalanceDest`
+- **Target:** `isFraud` (`1` = fraud, `0` = legitimate)
+- **Fallback:** Without `data/Fraud.csv`, the pipeline automatically falls back to the 5-row `data/sample.csv` strictly as a smoke test.
 
 ---
 
-## 💡 Business Insights  
+## Approach
 
-- Fraudsters mostly use **TRANSFER** or **CASH_OUT** to steal funds.  
-- Large sudden amounts are strong fraud signals.  
-- Balance mismatches (origin vs destination) are key red flags.  
-- **Recommended Prevention:**  
-  - Real-time flagging of high-value transfers.  
-  - Multi-factor authentication for risky transactions.  
-  - Continuous retraining of fraud detection models.  
-
----
-
-## 🛠 Tech Stack  
-
-- **Python** – pandas, numpy, scikit-learn, matplotlib, seaborn  
-- **imbalanced-learn** – SMOTE (for experiments, not final full dataset)  
-- **XGBoost**  
-- **Jupyter Notebook**  
+1. **Data Cleaning** – Drop high-cardinality IDs (`nameOrig`, `nameDest`) and audit indicator `isFlaggedFraud`.
+2. **Feature Engineering** – Create `errorBalanceOrg`, `errorBalanceDest`, `balanceChangeOrg`, `balanceChangeDest`, `amountToOldBalanceOrg`, `amountToOldBalanceDest`, and `logAmount`.
+3. **Preprocessing** – Split before fitting transformers (`train_test_split` with stratification), median-impute numeric columns, one-hot encode `type`, and standardize features for Logistic Regression.
+4. **Model Training** –
+   - Logistic Regression (`class_weight='balanced'`, standardized)
+   - Random Forest (`class_weight='balanced'`)
+   - XGBoost (`scale_pos_weight`)
+5. **Evaluation** – Precision, Recall, F1, ROC-AUC, PR-AUC, Confusion Matrix, threshold tuning, and temporal (`step`) validation.
 
 ---
 
-## 🚀 How to Run  
+## Benchmark Summary
 
-1. Clone this repo:  
+- **Full 6.36M-row dataset run (recorded in git history):**
+  - **Random Forest:** ROC-AUC `0.9982` (`2,455` TP, `9` FN, `0` FP on 1,908,786 test rows)
+  - **Logistic Regression (unscaled baseline):** ROC-AUC `0.9852`, Recall `0.92`, Precision `0.03`
+- **Key Fraud Signals:** `errorBalanceOrg`, `newbalanceOrig`, `oldbalanceOrg`, `amount`, and transaction types `TRANSFER` & `CASH_OUT`.
+- **Current `results/` directory:** Reflects the 5-row `data/sample.csv` smoke test until `data/Fraud.csv` is added locally and re-run.
+
+---
+
+## Tech Stack
+
+- **Python** – `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`
+- **Gradient Boosting** – `xgboost`
+- **Notebooks** – `jupyter`, `nbformat`, `ipykernel`
+
+---
+
+## How to Run
+
+1. Clone this repo:
    ```bash
-   git clone https://github.com/your-username/fraud-detection-ml.git
-   cd fraud-detection-ml
+   git clone https://github.com/saad07072/Fraud-Detection-ML.git
+   cd Fraud-Detection-ML
    ```
 
-2. Install dependencies:  
+2. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Open Jupyter Notebook and run:  
+3. *(Optional)* Place the full dataset at `data/Fraud.csv` (otherwise `data/sample.csv` is used as a smoke test).
+
+4. Run the pipeline and regenerate the notebook + `results/`:
    ```bash
-   jupyter notebook fraud_detection.ipynb
-   ```  
+   python build_notebook_backup.py
+   ```
+
+5. Open the Jupyter Notebook:
+   ```bash
+   python -m jupyter notebook notebooks/fraud_detection_analysis.ipynb
+   ```
 
 ---
 
-## 🔮 Future Improvements  
+## Future Improvements
 
-- Try deep learning models (LSTM for transaction sequences).  
-- Deploy as API (Flask/Django).  
-- Real-time fraud detection using Kafka/Spark.  
+- Try sequence/deep learning models (e.g., LSTM) across customer transaction histories.
+- Persist the trained pipeline (`joblib`) and expose a scoring API (FastAPI / Flask).
+- Evaluate strict out-of-time splits without post-transaction balance leakage.
 
 ---
 
-## 📄 License  
+## License
 
-This project is licensed under the **MIT License**.  
+This project is licensed under the **MIT License**.

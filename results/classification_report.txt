@@ -1,7 +1,10 @@
+Dataset: sample.csv (5 rows)
+Selected Model: Logistic Regression
+
               precision    recall  f1-score   support
 
-  legitimate       0.00      0.00      0.00         1
-       fraud       0.50      1.00      0.67         1
+  legitimate       0.50      1.00      0.67         1
+       fraud       0.00      0.00      0.00         1
 
     accuracy                           0.50         2
    macro avg       0.25      0.50      0.33         2

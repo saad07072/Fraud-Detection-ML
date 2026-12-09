@@ -5,20 +5,21 @@
     "legitimate_transactions": 3,
     "fraud_rate_percent": 40.0,
     "features": 14,
-    "source_file": "sample.csv"
+    "source_file": "sample.csv",
+    "is_sample_dataset": true
   },
   "models": {
     "logistic_regression": {
       "Model": "Logistic Regression",
-      "Precision": 0.5,
-      "Recall": 1.0,
-      "F1": 0.6666666666666666,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
       "ROC-AUC": 1.0,
       "PR-AUC": 1.0,
-      "TP": 1,
-      "TN": 0,
-      "FP": 1,
-      "FN": 0
+      "TP": 0,
+      "TN": 1,
+      "FP": 0,
+      "FN": 1
     },
     "random_forest": {
       "Model": "Random Forest",
@@ -79,62 +80,62 @@
     },
     {
       "threshold": 0.4,
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1": 0.6666666666666666,
-      "false_positives": 1,
-      "false_negatives": 0,
-      "true_positives": 1,
-      "true_negatives": 0
-    },
-    {
-      "threshold": 0.5,
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1": 0.6666666666666666,
-      "false_positives": 1,
-      "false_negatives": 0,
-      "true_positives": 1,
-      "true_negatives": 0
-    },
-    {
-      "threshold": 0.6,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
       "false_positives": 0,
       "false_negatives": 0,
       "true_positives": 1,
+      "true_negatives": 1
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "true_positives": 0,
+      "true_negatives": 1
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "true_positives": 0,
       "true_negatives": 1
     },
     {
       "threshold": 0.7,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
       "false_positives": 0,
-      "false_negatives": 0,
-      "true_positives": 1,
+      "false_negatives": 1,
+      "true_positives": 0,
       "true_negatives": 1
     },
     {
       "threshold": 0.8,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
       "false_positives": 0,
-      "false_negatives": 0,
-      "true_positives": 1,
+      "false_negatives": 1,
+      "true_positives": 0,
       "true_negatives": 1
     },
     {
       "threshold": 0.9,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
       "false_positives": 0,
-      "false_negatives": 0,
-      "true_positives": 1,
+      "false_negatives": 1,
+      "true_positives": 0,
       "true_negatives": 1
     }
   ],
@@ -146,6 +147,6 @@
     "pr_auc": null,
     "train_size": 3,
     "test_size": 2,
-    "note": "The sample dataset contains too few temporal steps for a stable time-based validation. The split is included to demonstrate the workflow, but the sample is not large enough to support a meaningful operational evaluation."
+    "note": "The sample dataset contains too few temporal steps or class diversity for a stable time-based validation."
   }
 }
